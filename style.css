@@ -183,7 +183,35 @@ body.show-chatbot .chatbot {
     height: 90%;
     padding: 25px 15px 100px;
   }
-  .chatbot .chat-input {
-    padding: 5px 15px;
-  }
+
+/* Center chatbot automatically */
+.chatbot {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 99999;
+}
+
+.chatbot {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 99999;
+}
+
+/* Hide floating icon */
+.chatbot-toggler {
+  display: none !important;
+}
+
 }
