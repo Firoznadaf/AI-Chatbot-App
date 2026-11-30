@@ -1,27 +1,30 @@
 
-// Wait until HTML is loaded
 document.addEventListener("DOMContentLoaded", () => {
 
-  const chatBody = document.querySelector(".chat-body");
+  // HTML elements
+  const chatBody = document.querySelector(".chatbox");
   const messageInput = document.querySelector(".message-input");
   const sendMessageButton = document.querySelector("#send-message");
   const closeBtn = document.querySelector(".close-btn");
 
-  // OPEN CHATBOT AUTOMATICALLY IN THE CENTER
+  // Open chatbot automatically
   document.body.classList.add("show-chatbot");
 
   // Close chatbot
-  closeBtn.addEventListener("click", () => {
-    document.body.classList.remove("show-chatbot");
-  });
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      document.body.classList.remove("show-chatbot");
+    });
+  }
 
   // Gemini API setup
-  // Use a backend to protect your API key.
+  // IMPORTANT: Use a backend to protect your API key.
   const API_KEY = "YOUR_NEW_GEMINI_API_KEY";
 
   const API_URL =
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
 
+  // Create chat message
   const createMessageElement = (content, ...classes) => {
     const li = document.createElement("li");
     li.classList.add("chat", ...classes);
@@ -29,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return li;
   };
 
+  // Generate bot response
   const generateBotResponse = async (incomingMessageElement, messageText) => {
 
     const messageElement =
@@ -72,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // Handle outgoing messages
   const handleOutgoingMessage = () => {
 
     const userText = messageInput.value.trim();
@@ -94,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
       <svg class="bot-avatar"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 1024 1024">
-
         <path d="M738.3 287.6H285.7c-59 0-106.8 47.8-106.8 106.8v303.1c0 59 47.8 106.8 106.8 106.8h81.5v111.1c0 .7.8 1.1 1.4.7l166.9-110.6 41.8-.8h117.4l43.6-.4c59 0 106.8-47.8 106.8-106.8V394.5c0-59-47.8-106.9-106.8-106.9z"></path>
       </svg>
 
@@ -113,11 +117,14 @@ document.addEventListener("DOMContentLoaded", () => {
     generateBotResponse(botMessage, userText);
   };
 
+  // Check required HTML elements
+  if (!chatBody || !messageInput || !sendMessageButton) {
+    console.error("Chatbot HTML elements are missing. Check your class names.");
+    return;
+  }
+
   // Send button
-  sendMessageButton.addEventListener(
-    "click",
-    handleOutgoingMessage
-  );
+  sendMessageButton.addEventListener("click", handleOutgoingMessage);
 
   // Enter key
   messageInput.addEventListener("keydown", (e) => {
